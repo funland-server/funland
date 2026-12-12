@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FUNLAND SEASON 1</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      background:
+        linear-gradient(
+          rgba(0,0,0,0.35),
+          rgba(0,0,0,0.55)
+        ),
+        url("background.jpg") center center / cover no-repeat fixed;
+    }
+
+    .container {
+      width: 100%;
+      padding: 25px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .logo {
+      width: 160px;
+      max-width: 45vw;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .server-name {
+      display: block;
+      width: 350px;
+      max-width: 90%;
+      height: auto;
+      margin: 15px auto 25px;
+    }
+
+    .players {
+      font-size: 21px;
+      margin-bottom: 25px;
+    }
+
+    .ip {
+      display: inline-block;
+      padding: 14px 22px;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 10px;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .ip:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    #message {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- Server Logo -->
+    <img class="logo" src="logo.png" alt="Server Logo">
+
+    <!-- Server Name Image -->
+    <img
+      class="server-name"
+      src="server-name.png"
+      alt="Server Name"
+    >
+
+    <!-- Online Players -->
+    <div class="players">
+      Players Online: 0 / 10
+    </div>
+
+    <!-- Server IP -->
+    <div class="ip" onclick="copyIP()">
+      play.example.net
+    </div>
+
+    <div id="message"></div>
+
+  </main>
+
+  <script>
+    function copyIP() {
+      const ip = "minelands1.aternos.me:14667/";
+
+      navigator.clipboard.writeText(ip)
+        .then(() => {
+          document.getElementById("message").textContent =
+            "Server IP copied!";
+        })
+        .catch(() => {
+          document.getElementById("message").textContent =
+            "Copy was unavailable.";
+        });
+    }
+  </script>
+
+</body>
+</html>
